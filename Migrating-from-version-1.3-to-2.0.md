@@ -9,7 +9,7 @@ Whereas React-Toolbox 1.x used SASS, React-Toolbox 2.0 uses PostCSS + cssnext. I
 4. Make some changes if you used the Overlay component before
 
 ## Set up PostCSS + cssnext in webpack
-```
+```bash
 npm install postcss-loader --save-dev
 npm install postcss --save
 npm install postcss-cssnext --save
@@ -44,7 +44,7 @@ Declare plugins to be used by postcss (as part of webpack's config object):
     ];
   },
 ```
-(postcss-modules-values is optional. See next section regarding reactToolboxVariables
+(postcss-modules-values is optional. See next section regarding reactToolboxVariables)
 
 ## Change how theme variables are set
 React-Toolbox 1.x used SASS variables that could be set with something like this (in the webpack config object):
