@@ -87,7 +87,7 @@ In [this demo project](https://github.com/alexhisen/mobx-forms-demo), modules-va
 
 Replace `@import "~react-toolbox/lib/commons";` with:
 ```
-@import "~normalize.css";
+@import "normalize.css";
 @import "./global.scss";
 ```
 where global.scss that is largely equivalent to 1.3 can be seen [here](https://github.com/alexhisen/mobx-forms-demo/blob/master/src/scss/global.scss).
