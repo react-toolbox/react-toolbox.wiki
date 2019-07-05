@@ -1,18 +1,18 @@
 # Migrating from version 1.3 to 2.0
 ## Overview
 
-Whereas React-Toolbox 1.x used SASS, React-Toolbox 2.0 uses PostCSS + postcss-preset-env. It also no longer bundles in CSS with global effect on the page. A few internal, undocumented components have also changed how they operate. Therefore migrating from 1.3 to 2.0 involves four steps:
+Whereas React-Toolbox 1.x used SASS, React-Toolbox 2.0 uses PostCSS + cssnext. It also no longer bundles in CSS with global effect on the page. A few internal, undocumented components have also changed how they operate. Therefore migrating from 1.3 to 2.0 involves four steps:
 
-1. Set up PostCSS + postcss-preset-env in webpack
+1. Set up PostCSS + cssnext in webpack
 2. Change how theme variables are set
 3. Add global normalization / reset CSS to match 1.3
 4. Make some changes if you used the Overlay component before
 
-## Set up PostCSS + postcss-preset-env in webpack
+## Set up PostCSS + cssnext in webpack
 ```bash
 npm install postcss-loader --save-dev
 npm install postcss --save
-npm install postcss-preset-env --save
+npm install postcss-cssnext --save
 npm install postcss-modules-values --save
 ```
 (postcss-modules-values is optional)
@@ -32,15 +32,14 @@ Declare plugins to be used by postcss (as part of webpack's config object):
   postcss: () => {
     return [
       /* eslint-disable global-require */
-      require('postcss-preset-env')({
-        stage: 0, // enables all postcss-preset-env features
+      require('postcss-cssnext')({
         features: {
-        'custom-properties': {
-          preserve: false, // returns calculated values instead of variable names
-          variables: reactToolboxVariables,
-        }
-      }
+          customProperties: {
+            variables: reactToolboxVariables,
+          },
+        },
       }),
+      require('postcss-modules-values'),
       /* eslint-enable global-require */
     ];
   },
