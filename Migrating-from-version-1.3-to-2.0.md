@@ -90,7 +90,7 @@ Replace `@import "~react-toolbox/lib/commons";` with:
 @import "normalize.css";
 @import "./global.scss";
 ```
-where global.scss that is largely equivalent to 1.3 can be seen [here](https://github.com/alexhisen/mobx-forms-demo/blob/master/src/scss/global.scss).
+where global.scss that is largely equivalent to 1.3 can be seen [here](https://github.com/alexhisen/mobx-forms-demo/blob/master/src/scss/global.scss). (If the above @import is in a SCSS file, use @import "~normalize.css";, i.e. with a ~.)
 
 ## Make some changes if you used the Overlay component before
 
