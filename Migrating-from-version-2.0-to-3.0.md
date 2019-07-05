@@ -1,9 +1,9 @@
 # Migrating from version 2.0 to 3.0
 ## Overview
 
-Whereas React-Toolbox 2.x used PostCSS with cssnext, React-Toolbox 3.0 uses PostCSS with postcss-preset-env and specifically, the color() function in css has been replaced by color-mod(). The TimePicker component now also requires React 16.
+Whereas React-Toolbox 2.x used PostCSS with cssnext, React-Toolbox 3.0 uses PostCSS with postcss-preset-env and specifically, the color() function in css has been replaced by color-mod() and postcss-preset-env does not include a reduce calc() function. The TimePicker component now also requires React 16.
 
-Migrating from 2.0 to 3.0 requires adding the postcss-color-mod-function into your PostCSS build setup (i.e. webpack). This can be done in one of two ways:
+Migrating from 2.0 to 3.0 requires adding the postcss-color-mod-function and possibly postcss-calc into your PostCSS build setup (i.e. webpack). This can be done in one of two ways:
 
 ## Option 1 - adding postcss-color-mod-function to existing cssnext setup
 ```bash
@@ -40,6 +40,7 @@ As a result, you need to use either an older (5.x) version of postcss-preset-env
 npm remove postcss-cssnext
 npm install postcss-loader --save-dev
 npm install postcss-preset-env@^5.3.0 --save-dev
+npm install postcss-calc --save-dev
 ```
 
 Replace the postcss configuration in webpack for cssnext with the one for postcss-preset-env:
@@ -57,6 +58,7 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
           'color-mod-function': true, // if you use a stage later than 0
         },
       }),
+      require('postcss-calc'), // required as postcss-preset-env doesn't have a reduce calc() function that cssnext did
       require('postcss-modules-values'),
       /* eslint-enable global-require */
     ];
@@ -69,6 +71,7 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
 npm remove postcss-cssnext
 npm install postcss-loader --save-dev
 npm install postcss-preset-env --save-dev
+npm install postcss-calc --save-dev
 npm install postcss-custom-properties@^7.0.0 --save-dev
 ```
 
@@ -88,6 +91,7 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
           'color-mod-function': true, // if you use a stage later than 0
         },
       }),
+      require('postcss-calc'), // required as postcss-preset-env doesn't have a reduce calc() function that cssnext did
       require('postcss-modules-values'),
       /* eslint-enable global-require */
     ];
