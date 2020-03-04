@@ -72,6 +72,9 @@ npm remove postcss-cssnext
 npm install postcss-loader --save-dev
 npm install postcss-preset-env --save-dev
 npm install postcss-calc --save-dev
+npm install postcss-mixins --save-dev
+npm install postcss-each --save-dev
+npm install postcss-apply --save-dev
 npm install postcss-custom-properties@^7.0.0 --save-dev
 ```
 
@@ -80,6 +83,9 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
   postcss: () => {
     return [
       /* eslint-disable global-require */
+      require('postcss-mixins')(),
+      require('postcss-each')(),
+      require('postcss-apply')(),
       require('postcss-custom-properties')({
         preserve: false, // returns calculated values instead of variable names
         variables: reactToolboxVariables,
@@ -87,6 +93,7 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
       require('postcss-preset-env')({
         stage: 0, // enables all postcss-preset-env features to match cssnext
         features: {
+          'environment-variables': false, // react-toolbox doesn't use env() but this feature's parser causes problems
           'custom-properties': false,
           'color-mod-function': true, // if you use a stage later than 0
         },
