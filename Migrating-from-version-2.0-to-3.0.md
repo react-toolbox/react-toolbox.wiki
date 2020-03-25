@@ -106,7 +106,7 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
 ```
 (postcss-modules-values is optional.)
 
-Note that if your own css files use calc expressions like these:
+Note that if your own css files use negative-value-of-a-value calc expressions like these:
 ```css
 @value containerHeight: 35px;
 .container {
