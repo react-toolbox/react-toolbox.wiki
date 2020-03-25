@@ -105,3 +105,14 @@ Replace the postcss configuration in webpack for cssnext with the one for postcs
   },
 ```
 (postcss-modules-values is optional.)
+
+Note that if your own css files use calc expressions like these:
+```css
+@value containerHeight: 35px;
+.container {
+  height: containerHeight;
+  margin-top: calc(containerHeight * -1);
+}
+```
+this will fail to compile with postcss-calc 6.x and 7.x, so keep it at version 5.x, i.e.:
+``npm install postcss-calc@^5.3.1 --save-dev``
